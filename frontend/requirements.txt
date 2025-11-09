@@ -1,0 +1,27 @@
+# ================================
+# Jarvis — Frontend Dependencies
+# ================================
+# Node.js environment required: >= v18
+# Install via: npm install
+
+# ---- React & Vite ----
+react
+react-dom
+react-router-dom
+vite
+@vitejs/plugin-react
+
+# ---- TypeScript ----
+typescript
+@types/react
+@types/react-dom
+
+# ---- Google OAuth ----
+@react-oauth/google
+jwt-decode
+
+# ---- HTTP Requests ----
+axios
+
+# ---- Styling ----
+inter-font

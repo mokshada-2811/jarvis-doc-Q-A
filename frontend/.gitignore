@@ -1,0 +1,60 @@
+# ========================================================
+# Jarvis — Fullstack Document Q&A (React + Node + Ollama)
+# ========================================================
+
+# --- Logs ---
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# --- Dependencies & Build ---
+node_modules/
+dist/
+dist-ssr/
+build/
+
+# --- Local environment ---
+.env
+.env.local
+.env.*.local
+# Example files can stay committed
+!.env.example
+
+# --- Ollama & local AI model cache ---
+.ollama/
+ollama/
+models/
+
+# --- System / OS junk ---
+.DS_Store
+Thumbs.db
+
+# --- Editor / IDE files ---
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# --- Temporary files ---
+tmp/
+*.tmp
+.cache/
+
+# --- Generated output ---
+*.tsbuildinfo
+
+# --- Frontend build cache (Vite) ---
+frontend/node_modules/
+frontend/dist/
+
+# --- Backend build output ---
+backend/node_modules/
+backend/dist/

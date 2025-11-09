@@ -1,0 +1,248 @@
+/* ---------- Base ---------- */
+body {
+  margin: 0;
+  background: #f9fafb;
+  color: #111;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+:root {
+  --sidebar-w: 220px;
+}
+
+/* ---------- Layout ---------- */
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f9fafb;
+}
+
+/* Used on Landing (no sidebar at "/") */
+.layout.no-sidebar {
+  display: block;          /* let main take full width */
+}
+
+/* Sidebar shown on Chat/Upload */
+.sidebar {
+  width: var(--sidebar-w);
+  background: #111827;
+  color: #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-right: 1px solid #1f2937;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+}
+
+.logo {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.navlink {
+  color: #e5e7eb;
+  text-decoration: none;
+  margin: 6px 0;
+  padding: 6px 0;
+}
+.navlink.active {
+  font-weight: 700;
+  color: #3b82f6;
+}
+
+/* Main area */
+.main {
+  flex: 1;
+  overflow: hidden;
+  padding: 20px;
+}
+
+/* Full-width main when no sidebar (Landing) */
+.layout.no-sidebar .main {
+  padding: 0;      /* landing has its own padding */
+  margin: 0;
+}
+
+/* ---------- Chat ---------- */
+.chat-wrapper {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-window {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+.chat-input {
+  display: flex;
+  margin-top: 10px;
+  gap: 10px;
+}
+
+.chat-input textarea {
+  flex: 1;
+  resize: none;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 15px;
+}
+
+.chat-input button {
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0 20px;
+  cursor: pointer;
+}
+.chat-input button:hover {
+  background: #2563eb;
+}
+
+/* Bubbles */
+.bubble-row { display: flex; margin-bottom: 10px; }
+.bubble-row.right { justify-content: flex-end; }
+.bubble-row.left { justify-content: flex-start; }
+
+.bubble {
+  max-width: 70%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+.bubble.user {
+  background: #3b82f6;
+  color: #fff;
+  border-bottom-right-radius: 2px;
+}
+.bubble.ai {
+  background: #e5e7eb;
+  color: #111;
+  border-bottom-left-radius: 2px;
+}
+
+.cursor {
+  display: inline-block;
+  width: 8px;
+  background: #111;
+  animation: blink 1s steps(1,end) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- Upload page ---------- */
+.upload-page {
+  background: #fff;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  max-width: 600px;
+  margin: 40px auto;
+}
+.upload-page input[type="file"] { margin-top: 10px; }
+.upload-page button {
+  margin-top: 10px;
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+.upload-page button:hover { background: #2563eb; }
+.status { font-size: 14px; color: #6b7280; margin-top: 8px; }
+
+/* ---------- User panel in sidebar ---------- */
+.user-info {
+  margin-top: auto;
+  border-top: 1px solid #334155;
+  padding-top: 10px;
+  color: #e2e8f0;
+  font-size: 14px;
+}
+
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name { font-weight: 600; }
+.user-email {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.signout-btn {
+  margin-top: 8px;
+  background: #ef4444;
+  border: none;
+  color: white;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.signout-btn:hover { background: #dc2626; }
+
+/* ---------- Optional dark theme hook ---------- */
+[data-theme="dark"] body,
+.layout.dark {
+  background: #0b0f19;
+  color: #e5e7eb;
+}
+/* FULL-BLEED LANDING (when sidebar is hidden) */
+.layout.no-sidebar {
+  display: block;              /* break the flex so .main can span full width */
+  background: #0b0f19;         /* dark bg across the whole page */
+}
+
+.layout.no-sidebar .main {
+  width: 100vw;                /* take entire viewport width */
+  min-height: 100vh;           /* take entire viewport height */
+  padding: 0;                  /* landing controls its own padding */
+  margin: 0;
+  background: #0b0f19;         /* ensure no light panel leaks through */
+}
+
+/* Make sure the landing background fills */
+.landing {
+  width: 100%;
+  min-height: 100vh;
+  background: radial-gradient(1200px 600px at 20% -10%, #1f2937 0%, #0b0f19 40%, #0b0f19 100%);
+}
+
+/* Center the inner sections but keep full-bleed background */
+.landing-hero,
+.landing-section {
+  max-width: 1100px;
+  margin: 0 auto;              /* centered */
+  padding-left: 24px;
+  padding-right: 24px;
+}

@@ -1,0 +1,26 @@
+# ================================
+# Jarvis — Backend Dependencies
+# ================================
+# Node.js environment required: >= v18
+# Install via: npm install
+
+# ---- Core Framework ----
+express                 # HTTP server framework
+cors                    # Enable CORS for frontend
+dotenv                  # Load environment variables from .env
+
+# ---- File Parsing ----
+pdf-parse               # PDF text extraction
+mammoth                 # DOCX parsing to text
+officeparser            # PPTX parsing
+
+# ---- Upload Handling ----
+multer@1.4.5-lts.1      # Middleware for multipart/form-data
+
+# ---- Vector Database ----
+@pinecone-database/pinecone  # Pinecone SDK v3
+
+# ---- Utilities ----
+node-fetch@3.3.2        # Fetch API for Node.js (ESM)
+typescript              # Type checking and dev tooling
+tsx                     # TypeScript + Node hot-reload runner

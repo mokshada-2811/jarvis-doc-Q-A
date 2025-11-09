@@ -1,0 +1,146 @@
+/* 🌌 Layout base */
+.landing {
+  min-height: 100vh;
+  width: 100%;
+  background: radial-gradient(1200px 600px at 20% -10%, #1f2937 0%, #0b0f19 40%, #0b0f19 100%);
+  color: #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  overflow-x: hidden;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+/* ✨ Fade-in animation for smoother entry */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 💬 Hero section */
+.landing-hero {
+  max-width: 880px;
+  padding: 80px 20px 40px;
+  text-align: center;
+}
+.landing-hero h1 {
+  margin: 0 0 12px;
+  font-size: 42px;
+  font-weight: 700;
+  color: #f3f4f6;
+}
+.landing-hero p {
+  color: #cbd5e1;
+  line-height: 1.7;
+  margin: 0 auto 20px;
+  max-width: 760px;
+  font-size: 18px;
+}
+
+/* 🔘 Buttons section */
+.landing-actions {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.btn {
+  height: 46px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 16px;
+  transition: all 0.25s ease;
+}
+
+.btn.primary {
+  background: #60a5fa;
+  color: #0b0f19;
+  box-shadow: 0 0 10px rgba(96, 165, 250, 0.5);
+}
+.btn.primary:hover {
+  background: #93c5fd;
+  transform: translateY(-2px);
+}
+
+/* 📖 Info section */
+.landing-section {
+  max-width: 760px;
+  padding: 20px 24px 48px;
+}
+.landing-section h2 {
+  font-size: 28px;
+  margin: 20px 0 10px;
+  color: #f3f4f6;
+}
+.landing-section ol {
+  color: #cbd5e1;
+  line-height: 1.8;
+  text-align: left;
+  margin: 0 auto;
+  padding-left: 24px;
+  list-style: decimal;
+}
+.landing-section ol li {
+  margin: 8px 0;
+}
+
+/* 💬 Footer */
+.landing-footer {
+  margin-top: auto;
+  padding: 24px;
+  color: #94a3b8;
+  font-size: 14px;
+  border-top: 1px solid #1f2937;
+  width: 100%;
+  text-align: center;
+}
+.landing-footer strong {
+  color: #60a5fa;
+}
+
+/* ✅ Ensures the main app layout doesn’t overlay landing */
+.main {
+  background: transparent;
+  color: inherit;
+  position: relative;
+  z-index: 1;
+}
+
+/* ✨ Color reinforcement for dark mode readability */
+.landing,
+.landing-hero,
+.landing-section,
+.landing-footer {
+  color: #e5e7eb;
+}
+.landing-hero p,
+.landing-section ol {
+  color: #cbd5e1;
+}
+
+/* 📱 Responsive tweaks */
+@media (max-width: 640px) {
+  .landing-hero h1 {
+    font-size: 32px;
+  }
+  .landing-hero p {
+    font-size: 16px;
+  }
+  .btn {
+    width: 100%;
+  }
+}
