@@ -6,6 +6,21 @@ interface Message {
   content: string;
 }
 
+// --- tiny TTS helpers for the speaker button ---
+function canSpeak() {
+  return typeof window !== 'undefined' && 'speechSynthesis' in window;
+}
+function speak(text: string) {
+  if (!canSpeak() || !text?.trim()) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = 1;
+  u.pitch = 1;
+  // stop any ongoing utterance so button restarts cleanly
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+
 // Clean up stuttering artifacts from streamed chunks
 function cleanChunk(input: string) {
   let s = input;
@@ -139,9 +154,11 @@ export default function Chat() {
     if (controllerRef.current) controllerRef.current.abort();
     setIsThinking(false);
     setStatus('Stopped ❌');
+    if (canSpeak()) window.speechSynthesis.cancel(); // also stop any voice
   };
 
   const clearChat = () => {
+    if (canSpeak()) window.speechSynthesis.cancel();
     localStorage.removeItem(storageKey); // only clear this user's chat
     setMessages([
       {
@@ -219,7 +236,12 @@ export default function Chat() {
     <div className="chat-wrapper">
       <div className="chat-window">
         {messages.map((msg, i) => (
-          <MessageBubble key={i} role={msg.role} content={msg.content} />
+          <MessageBubble
+            key={i}
+            role={msg.role}
+            content={msg.content}
+            onSpeak={msg.role === 'assistant' ? speak : undefined}  // 🔊 pass speaker handler
+          />
         ))}
         {isThinking && <MessageBubble role="assistant" content="…" typing />}
         <div ref={chatEnd} />
